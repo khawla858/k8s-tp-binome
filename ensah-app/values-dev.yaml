@@ -1,9 +1,6 @@
-# Default values for ensah-app.
-# This is a YAML-formatted file.
-# Declare variables to be passed into your templates.
 
-# This will set the replicaset count more information can be found here: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/
 replicaCount: 1
+<<<<<<< Updated upstream
 # This sets the container image more information can be found here: https://kubernetes.io/docs/concepts/containers/images/
 image:
   repository: nginx
@@ -45,9 +42,19 @@ securityContext: {}
 # runAsUser: 1000
 
 # This is for setting up a service more information can be found here: https://kubernetes.io/docs/concepts/services-networking/service/
+=======
+
+image:
+  repository: ghcr.io/khawla858/ensah-api
+  pullPolicy: Always
+  tag: "latest"
+
+imagePullSecrets: []
+
+>>>>>>> Stashed changes
 service:
-  # This sets the service type more information can be found here: https://kubernetes.io/docs/concepts/services-networking/service/#publishing-services-service-types
   type: ClusterIP
+<<<<<<< Updated upstream
   # This sets the ports more information can be found here: https://kubernetes.io/docs/concepts/services-networking/service/#field-spec-ports
   port: 80
 # This block is for setting up the ingress for more information can be found here: https://kubernetes.io/docs/concepts/services-networking/ingress/
@@ -116,20 +123,30 @@ resources: {}
 #   memory: 128Mi
 
 # This is to setup the liveness and readiness probes more information can be found here: https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/
+=======
+  port: 5000
+
+>>>>>>> Stashed changes
 livenessProbe:
   httpGet:
-    path: /
+    path: /api/health
     port: http
+
 readinessProbe:
   httpGet:
-    path: /
+    path: /api/health
     port: http
+<<<<<<< Updated upstream
 # This section is for setting up autoscaling more information can be found here: https://kubernetes.io/docs/concepts/workloads/autoscaling/
+=======
+
+>>>>>>> Stashed changes
 autoscaling:
   enabled: false
   minReplicas: 1
   maxReplicas: 100
   targetCPUUtilizationPercentage: 80
+<<<<<<< Updated upstream
   # targetMemoryUtilizationPercentage: 80
 # Additional volumes on the output Deployment definition.
 volumes: []
@@ -150,3 +167,5 @@ affinity: {}
 api:
   image:
     tag: 9f8705e680be1e401f32fd5084adae2b6b58cb2a
+=======
+>>>>>>> Stashed changes

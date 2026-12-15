@@ -31,7 +31,7 @@ jobs:
 
       - name: Mettre à jour le tag dans le chart
         run: |
-          yq -i '.api.image.tag = strenv(GITHUB_SHA)' ensah-app/values-dev.yaml
+          yq -i '.image.tag = strenv(GITHUB_SHA)' ensah-app/values-dev.yaml
           git config user.name "ci-bot"
           git config user.email "ci-bot@users.noreply.github.com"
           git commit -am "ci: api ${GITHUB_SHA::7}"
