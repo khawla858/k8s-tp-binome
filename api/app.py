@@ -14,7 +14,7 @@ def health():
 @app.route("/")
 def home():
     return jsonify({
-        "message": "Bienvenue dans ENSAH API"
+        "message": "Version 2 - TP8 Kubernetes"
     })
 
 if __name__ == "__main__":
